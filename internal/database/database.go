@@ -21,6 +21,6 @@ func Connect(dsn string) (*gorm.DB, error) {
 	sqlDB.SetConnMaxLifetime(30 * time.Minute)
 	return db, nil
 }
-func AutoMigrate(db *gorm.DB) error {
-	return db.AutoMigrate(&models.Tenant{}, &models.User{}, &models.Membership{}, &models.Role{}, &models.Permission{}, &models.RolePermission{}, &models.UserRole{}, &models.RefreshToken{}, &models.AuditLog{})
-}
+// func AutoMigrate(db *gorm.DB) error {
+// 	return db.AutoMigrate(&models.Tenant{}, &models.User{}, &models.Membership{}, &models.Role{}, &models.Permission{}, &models.RolePermission{}, &models.UserRole{}, &models.RefreshToken{}, &models.AuditLog{})
+// }
