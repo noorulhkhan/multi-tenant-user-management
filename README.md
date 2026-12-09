@@ -3,7 +3,7 @@
 A starter implementation for the supplied assignment. Stack: Go, Gin, GORM, PostgreSQL, bcrypt, JWT.
 
 ## Run locally
-1. Copy `.env.example` to `.env` and replace both JWT secrets with random secrets of 32+ characters.
+1. Update `.env` file with both JWT secrets with random secrets of 32+ characters.
 2. Run `docker compose up --build`.
 3. API: `http://localhost:8080`; health: `GET /health`.
 4. OpenAPI contract: `docs/openapi.yaml`.
