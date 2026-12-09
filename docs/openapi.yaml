@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: Multi-Tenant User Management API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses: {'200': {description: Healthy}}
+  /api/v1/tenants:
+    post:
+      summary: Create tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, code]
+              properties: {name: {type: string}, code: {type: string}}
+      responses: {'201': {description: Created}}
+  /api/v1/auth/register:
+    post:
+      summary: Register user and tenant membership
+      responses: {'201': {description: Created}}
+  /api/v1/auth/login:
+    post:
+      summary: Login for a specific tenant
+      responses: {'200': {description: JWT access and refresh tokens}}
+  /api/v1/users:
+    get:
+      security: [{bearerAuth: []}]
+      summary: List tenant users (user:read)
+      parameters:
+        - {in: query, name: page, schema: {type: integer}}
+        - {in: query, name: limit, schema: {type: integer}}
+        - {in: query, name: q, schema: {type: string}}
+      responses: {'200': {description: User page}}
+    post:
+      security: [{bearerAuth: []}]
+      summary: Create tenant user (user:create)
+      responses: {'201': {description: Created}}
+  /api/v1/users/{id}:
+    put:
+      security: [{bearerAuth: []}]
+      summary: Update tenant user (user:update)
+      parameters: [{in: path, name: id, required: true, schema: {type: integer}}]
+      responses: {'200': {description: Updated}}
+    delete:
+      security: [{bearerAuth: []}]
+      summary: Soft-delete tenant user (user:delete)
+      parameters: [{in: path, name: id, required: true, schema: {type: integer}}]
+      responses: {'204': {description: Deleted}}

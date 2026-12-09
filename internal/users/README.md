@@ -1,0 +1,1 @@
+Domain package boundary reserved for extracting handler business logic into service and repository layers. Keep tenant_id explicit in every tenant-owned repository method.\n
