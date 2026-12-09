@@ -1,6 +1,6 @@
 # Multi-Tenant User Management System (Go + PostgreSQL)
 
-A starter implementation for the supplied assignment. Stack: Go, Gin, GORM, PostgreSQL, bcrypt, JWT.
+Stack: Go, Gin, GORM, PostgreSQL, bcrypt, JWT.
 
 ## Run locally
 1. Update `.env` file with both JWT secrets with random secrets of 32+ characters.
@@ -8,7 +8,7 @@ A starter implementation for the supplied assignment. Stack: Go, Gin, GORM, Post
 3. API: `http://localhost:8080`; health: `GET /health`.
 4. OpenAPI contract: `docs/openapi.yaml`.
 
-The compose file initializes the database using SQL files in `migrations/`. The Go application also runs GORM AutoMigrate for local convenience. For production, use a versioned migration runner and disable runtime schema migration.
+The compose file initializes the database using SQL files in `migrations/`. ~~The Go application also runs GORM AutoMigrate for local convenience.~~ For production, use a versioned migration runner and disable runtime schema migration.
 
 ## Demo seed
 Tenant `demo`, permission catalog and tenant Admin role are seeded. Register a user with `/api/v1/auth/register`, then assign the seeded Admin role through the database or add an administrative bootstrap workflow. No default user password is shipped.

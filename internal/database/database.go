@@ -1,7 +1,7 @@
 package database
 
 import (
-	"github.com/noorulhkhan/multi-tenant-user-management/internal/models"
+	// "github.com/noorulhkhan/multi-tenant-user-management/internal/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"time"
